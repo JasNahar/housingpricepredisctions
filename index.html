@@ -380,9 +380,11 @@
 </footer>
 
 <script>
-  // Use the deployed Flask app as the API origin. An empty base keeps
-  // /model-info and /predict working when hosted under either its root or a subpath.
-  const API_BASE_URL = "";
+  // Use the deployed Flask app as the API origin. Leave this set to the Render
+  // API URL whenever the frontend is hosted separately (e.g. on Netlify) from
+  // the backend. Only set it back to "" if this file is served BY the Flask
+  // app itself (same origin as app.py's "/" route).
+  const API_BASE_URL = "https://housingpricepredisctions.onrender.com";
 
   const labels = {
     income: 'Average area income', age: 'Average house age', rooms: 'Average number of rooms',
